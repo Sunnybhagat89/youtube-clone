@@ -1,0 +1,13 @@
+const upload = document.getElementById("videoUpload");
+const container = document.getElementById("videoContainer");
+
+upload.addEventListener("change", function () {
+    const file = this.files[0];
+    const videoURL = URL.createObjectURL(file);
+
+    const videoElement = document.createElement("video");
+    videoElement.src = videoURL;
+    videoElement.controls = true;
+
+    container.appendChild(videoElement);
+});
